@@ -1,0 +1,92 @@
+# Copyright 2021 Erfan Abdi
+# SPDX-License-Identifier: GPL-3.0-or-later
+import logging
+import os
+import signal
+import sys
+import tools.config
+import tools.helpers.ipc
+from tools import services
+import dbus
+import dbus.service
+import dbus.exceptions
+from gi.repository import GLib
+import copy
+
+class DbusSessionManager(dbus.service.Object):
+    def __init__(self, looper, bus, object_path, args):
+        self.args = args
+        self.looper = looper
+        dbus.service.Object.__init__(self, bus, object_path)
+
+    @dbus.service.method("id.waydro.SessionManager", in_signature='', out_signature='')
+    def Stop(self):
+        do_stop(self.args, self.looper)
+        stop_container(quit_session=False)
+
+def handle_disconnect(args, looper):
+    do_stop(args, looper)
+    stop_container(quit_session=False)
+
+def service(args, looper):
+    bus = dbus.SessionBus()
+    bus.set_exit_on_disconnect(False)
+    bus.add_signal_receiver(lambda: handle_disconnect(args, looper),
+                            signal_name='Disconnected',
+                            dbus_interface='org.freedesktop.DBus.Local')
+    _session_manager = DbusSessionManager(looper, dbus.SessionBus(), '/SessionManager', args)
+    looper.run()
+
+SESSION_MANAGER = "/usr/lib/waydroid/waydroid-session"
+
+
+def _unlock_command(args):
+    """The command the Rust session manager runs when Android is unlocked.
+
+    It replaces the unlocked_cb the Python session manager called directly.
+    """
+    action = getattr(args, "action", None)
+    subaction = getattr(args, "subaction", None)
+    if action in ("first-launch", "show-full-ui"):
+        return ["waydroid", "show-full-ui"]
+    if action == "app" and subaction == "launch":
+        return ["waydroid", "app", "launch", args.PACKAGE]
+    if action == "app" and subaction == "intent":
+        return ["waydroid", "app", "intent", args.ACTION, args.URI]
+    return None
+
+
+def start(args, unlocked_cb=None, background=True):
+    """Run the session manager: the Rust port of this module.
+
+    rust-anything layer 1: waydroid-session does the session dict, the display
+    decision (tools/helpers/display.py), the nested Weston on X11, the D-Bus
+    ContainerManager.Start(session) call and the id.waydro.SessionManager.Stop
+    object. The Python services are started by it as a helper process.
+    """
+    argv = [SESSION_MANAGER, "start", "--background",
+            "true" if background else "false"]
+    if unlocked_cb is not None:
+        unlock = _unlock_command(args)
+        if unlock:
+            argv += ["--on-unlock"] + unlock
+    os.execv(argv[0], argv)
+
+
+def do_stop(args, looper):
+    services.user_manager.stop(args)
+    services.clipboard_manager.stop(args)
+    services.notification_manager.stop(args)
+    looper.quit()
+
+def stop(args):
+    try:
+        tools.helpers.ipc.DBusSessionService().Stop()
+    except dbus.DBusException:
+        stop_container(quit_session=True)
+
+def stop_container(quit_session):
+    try:
+        tools.helpers.ipc.DBusContainerService().Stop(quit_session)
+    except dbus.DBusException:
+        pass

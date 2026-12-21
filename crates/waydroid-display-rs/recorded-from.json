@@ -1,0 +1,27 @@
+{
+  "unit": "tools/helpers/display.py",
+  "files": 1,
+  "fingerprint": "6c575743346b83be",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 40,
+  "cases_hash": "2171fa1949e3a188",
+  "coverage": {
+    "lines": 57,
+    "reached": 57,
+    "files": [
+      {
+        "file": "tools/helpers/display.py",
+        "lines": 57,
+        "reached": 57,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 40,
+  "dropped": 0,
+  "inapplicable": 0
+}

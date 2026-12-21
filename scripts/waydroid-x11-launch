@@ -1,0 +1,27 @@
+#!/bin/bash
+# Launch the Waydroid Rust session manager reliably from a desktop icon.
+# GNOME's launcher may not give us DISPLAY/XDG_RUNTIME_DIR/DBUS in an X11
+# session, so set them explicitly and detach.
+export DISPLAY="${DISPLAY:-:1}"
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNTIME_DIR/bus}"
+
+SESSION=/usr/lib/waydroid/waydroid-session
+if [ ! -x "$SESSION" ]; then
+    notify-send "Waydroid" "Session manager not found: $SESSION" 2>/dev/null
+    exit 1
+fi
+
+# If a session already owns the bus name, just show the Android UI.
+if busctl --user call org.freedesktop.DBus /org/freedesktop/DBus \
+        org.freedesktop.DBus NameHasOwner s id.waydro.Session 2>/dev/null | grep -q 'true'; then
+    exec waydroid show-full-ui
+fi
+
+setsid nohup env \
+    DISPLAY="$DISPLAY" \
+    XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" \
+    DBUS_SESSION_BUS_ADDRESS="$DBUS_SESSION_BUS_ADDRESS" \
+    "$SESSION" start --background false --on-unlock waydroid show-full-ui \
+    >/tmp/waydroid-session-gui.log 2>&1 < /dev/null &
+exit 0

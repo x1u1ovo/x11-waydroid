@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Waydroid
+GenericName=Android (Weston)
+Comment=Waydroid on X11 via the Rust session manager + nested Weston
+Exec=@LAUNCHER@
+Icon=@ICON@
+Terminal=false
+Categories=X-WayDroid-App;Utility;
+Actions=stop;
+StartupNotify=false
+StartupWMClass=weston-1
+
+[Desktop Action stop]
+Name=Stop Waydroid
+Exec=waydroid session stop
+Icon=@ICON@

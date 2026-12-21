@@ -1,0 +1,64 @@
+{
+  "schema": "rust-anything/report@1",
+  "at": "2026-12-16T07:07:04Z",
+  "port": "3b64aea14bff5757",
+  "crate_name": "waydroid-display-rs",
+  "unit": "tools/helpers/display.py",
+  "language": "Python",
+  "language_id": "python",
+  "functions": [
+    "session_wayland_display",
+    "wayland_socket_path",
+    "weston_command",
+    "display_size",
+    "plan_session_display"
+  ],
+  "cases": 40,
+  "matched": 40,
+  "accepted": 0,
+  "comparison": "comparison: exact",
+  "speedup": 0.7566302823879028,
+  "bench": [
+    {
+      "fn": "session_wayland_display",
+      "cases": 6,
+      "original_ns": 375.2530949021876,
+      "rust_ns": 1368.8829712931906,
+      "speedup": 0.2741308809968497
+    },
+    {
+      "fn": "wayland_socket_path",
+      "cases": 8,
+      "original_ns": 1448.6551382196722,
+      "rust_ns": 878.2211903307868,
+      "speedup": 1.649533345550485
+    },
+    {
+      "fn": "weston_command",
+      "cases": 4,
+      "original_ns": 891.4927700298897,
+      "rust_ns": 2044.4958192057227,
+      "speedup": 0.4360452888459467
+    },
+    {
+      "fn": "plan_session_display",
+      "cases": 16,
+      "original_ns": 2185.368050719275,
+      "rust_ns": 2202.914735673627,
+      "speedup": 0.9920347870617939
+    },
+    {
+      "fn": "display_size",
+      "cases": 6,
+      "original_ns": 1399.5849253256629,
+      "rust_ns": 1103.9724172653941,
+      "speedup": 1.2677716430565527
+    }
+  ],
+  "fallback_cases": 0,
+  "enabled": false,
+  "end_state": null,
+  "machine": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz, 8 cores, Linux",
+  "markdown": "report/REPORT.md",
+  "svg": "report/card.svg"
+}

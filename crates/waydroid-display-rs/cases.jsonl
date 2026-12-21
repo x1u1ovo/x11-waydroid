@@ -1,0 +1,40 @@
+{"fn": "session_wayland_display", "args": ["wayland-0"], "ok": ["wayland-0", false], "post": true}
+{"fn": "session_wayland_display", "args": [""], "ok": ["wayland-0", true], "post": true}
+{"fn": "session_wayland_display", "args": ["None"], "ok": ["wayland-0", true], "post": true}
+{"fn": "session_wayland_display", "args": [null], "ok": ["wayland-0", true], "post": true}
+{"fn": "session_wayland_display", "args": ["/run/user/1000/wayland-0"], "ok": ["/run/user/1000/wayland-0", false], "post": true}
+{"fn": "session_wayland_display", "args": ["waydroid-x11-0"], "ok": ["waydroid-x11-0", false], "post": true}
+{"fn": "wayland_socket_path", "args": ["wayland-0", "/run/user/1000"], "ok": "/run/user/1000/wayland-0", "post": true}
+{"fn": "wayland_socket_path", "args": ["/abs/sock", "/run/user/1000"], "ok": "/abs/sock", "post": true}
+{"fn": "wayland_socket_path", "args": ["/abs/sock", null], "ok": "/abs/sock", "post": true}
+{"fn": "wayland_socket_path", "args": ["wayland-0", null], "error": "ValueError: XDG_RUNTIME_DIR is not set; please don't start a Waydroid session with 'sudo'!", "post": true}
+{"fn": "wayland_socket_path", "args": ["wayland-0", "None"], "error": "ValueError: XDG_RUNTIME_DIR is not set; please don't start a Waydroid session with 'sudo'!", "post": true}
+{"fn": "wayland_socket_path", "args": ["wayland-0", ""], "error": "ValueError: XDG_RUNTIME_DIR is not set; please don't start a Waydroid session with 'sudo'!", "post": true}
+{"fn": "wayland_socket_path", "args": ["wayland-0", "/run/user/1000/"], "ok": "/run/user/1000/wayland-0", "post": true}
+{"fn": "wayland_socket_path", "args": ["waydroid-x11-0", "/tmp/xdg"], "ok": "/tmp/xdg/waydroid-x11-0", "post": true}
+{"fn": "weston_command", "args": ["waydroid-x11-0", 1280, 720], "ok": ["weston", "--backend=x11-backend.so", "--shell=kiosk-shell.so", "--socket=waydroid-x11-0", "--width=1280", "--height=720", "--no-config", "--idle-time=0"], "post": true}
+{"fn": "weston_command", "args": ["waydroid-x11-1", 800, 600], "ok": ["weston", "--backend=x11-backend.so", "--shell=kiosk-shell.so", "--socket=waydroid-x11-1", "--width=800", "--height=600", "--no-config", "--idle-time=0"], "post": true}
+{"fn": "weston_command", "args": ["x", 0, 0], "ok": ["weston", "--backend=x11-backend.so", "--shell=kiosk-shell.so", "--socket=x", "--width=0", "--height=0", "--no-config", "--idle-time=0"], "post": true}
+{"fn": "weston_command", "args": ["s", 1920, 1080], "ok": ["weston", "--backend=x11-backend.so", "--shell=kiosk-shell.so", "--socket=s", "--width=1920", "--height=1080", "--no-config", "--idle-time=0"], "post": true}
+{"fn": "plan_session_display", "args": ["wayland-0", "/run/user/1000", ":0", true], "ok": {"action": "use", "wayland_display": "wayland-0", "socket_path": "/run/user/1000/wayland-0", "warning": false}, "post": true}
+{"fn": "plan_session_display", "args": ["wayland-0", "/run/user/1000", ":0", false], "ok": {"action": "weston", "wayland_display": "waydroid-x11-0", "socket_path": "/run/user/1000/waydroid-x11-0", "x11_display": ":0", "warning": false}, "post": true}
+{"fn": "plan_session_display", "args": ["wayland-0", "/run/user/1000", null, false], "ok": {"action": "error", "message": "Wayland socket '/run/user/1000/wayland-0' doesn't exist; are you running a Wayland compositor?"}, "post": true}
+{"fn": "plan_session_display", "args": ["wayland-0", "/run/user/1000", "", false], "ok": {"action": "error", "message": "Wayland socket '/run/user/1000/wayland-0' doesn't exist; are you running a Wayland compositor?"}, "post": true}
+{"fn": "plan_session_display", "args": ["wayland-0", "/run/user/1000", "None", false], "ok": {"action": "error", "message": "Wayland socket '/run/user/1000/wayland-0' doesn't exist; are you running a Wayland compositor?"}, "post": true}
+{"fn": "plan_session_display", "args": [null, "/run/user/1000", ":1", false], "ok": {"action": "weston", "wayland_display": "waydroid-x11-0", "socket_path": "/run/user/1000/waydroid-x11-0", "x11_display": ":1", "warning": true}, "post": true}
+{"fn": "plan_session_display", "args": ["", "/run/user/1000", ":1", true], "ok": {"action": "use", "wayland_display": "wayland-0", "socket_path": "/run/user/1000/wayland-0", "warning": true}, "post": true}
+{"fn": "plan_session_display", "args": ["None", "/run/user/1000", ":1", false], "ok": {"action": "weston", "wayland_display": "waydroid-x11-0", "socket_path": "/run/user/1000/waydroid-x11-0", "x11_display": ":1", "warning": true}, "post": true}
+{"fn": "plan_session_display", "args": ["/tmp/foo", null, ":0", true], "ok": {"action": "use", "wayland_display": "/tmp/foo", "socket_path": "/tmp/foo", "warning": false}, "post": true}
+{"fn": "plan_session_display", "args": ["/tmp/foo", null, ":0", false], "ok": {"action": "error", "message": "XDG_RUNTIME_DIR is not set; please don't start a Waydroid session with 'sudo'!"}, "post": true}
+{"fn": "plan_session_display", "args": ["wayland-0", null, null, false], "ok": {"action": "error", "message": "XDG_RUNTIME_DIR is not set; please don't start a Waydroid session with 'sudo'!"}, "post": true}
+{"fn": "plan_session_display", "args": ["wayland-0", "None", ":0", false], "ok": {"action": "error", "message": "XDG_RUNTIME_DIR is not set; please don't start a Waydroid session with 'sudo'!"}, "post": true}
+{"fn": "plan_session_display", "args": ["wayland-0", "/run/user/1000", ":0", true], "ok": {"action": "use", "wayland_display": "wayland-0", "socket_path": "/run/user/1000/wayland-0", "warning": false}, "post": true}
+{"fn": "plan_session_display", "args": ["waydroid-x11-0", "/run/user/1000", ":0", true], "ok": {"action": "use", "wayland_display": "waydroid-x11-0", "socket_path": "/run/user/1000/waydroid-x11-0", "warning": false}, "post": true}
+{"fn": "plan_session_display", "args": ["wayland-1", "/run/user/1000", "localhost:10.0", false], "ok": {"action": "weston", "wayland_display": "waydroid-x11-0", "socket_path": "/run/user/1000/waydroid-x11-0", "x11_display": "localhost:10.0", "warning": false}, "post": true}
+{"fn": "plan_session_display", "args": ["wayland-0", "", "", true], "ok": {"action": "error", "message": "XDG_RUNTIME_DIR is not set; please don't start a Waydroid session with 'sudo'!"}, "post": true}
+{"fn": "display_size", "args": ["480", "960"], "ok": [480, 960], "post": true}
+{"fn": "display_size", "args": [null, null], "ok": [480, 960], "post": true}
+{"fn": "display_size", "args": ["abc", "960"], "ok": [480, 960], "post": true}
+{"fn": "display_size", "args": ["-5", "0"], "ok": [480, 960], "post": true}
+{"fn": "display_size", "args": [720, "1080"], "ok": [720, 1080], "post": true}
+{"fn": "display_size", "args": ["", ""], "ok": [480, 960], "post": true}

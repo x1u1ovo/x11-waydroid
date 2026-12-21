@@ -1,0 +1,17 @@
+[package]
+name = "waydroid-session"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Waydroid session manager (Rust port of tools/actions/session_manager.py)"
+
+[[bin]]
+name = "waydroid-session"
+path = "src/main.rs"
+
+[dependencies]
+waydroid-display-rs = { path = "../waydroid-display-rs", default-features = false }
+serde_json = "1"
+libc = "0.2"
+zbus = "5"
+signal-hook = "0.3"

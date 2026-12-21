@@ -1,0 +1,18 @@
+[package]
+name = "waydroid-x11"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Run the Waydroid session on X11: a nested Weston (x11 backend) provides the Wayland display"
+
+[[bin]]
+name = "waydroid-x11"
+path = "src/main.rs"
+
+[dependencies]
+waydroid-display-rs = { path = "../waydroid-display-rs", default-features = false }
+serde_json = "1"
+libc = "0.2"
+
+[profile.release]
+lto = true
